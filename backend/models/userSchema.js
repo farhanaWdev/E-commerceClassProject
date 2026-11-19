@@ -4,16 +4,16 @@ const {Schema}= mongoose
 const userSchema = new Schema({
     fullname:{
         type:String,
-        require:true
+        required:true
     },
     email:{
         type:String,
-        require:true,
+        required:true,
         unique:true
     },
     password:{
         type:String,
-        require:true
+        required:true
     },
     terms:{
         type:Boolean,
