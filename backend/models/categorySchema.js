@@ -5,7 +5,7 @@ const categorySchema = new Schema({
 
     name:{
         type:String,
-        require:true,
+        required:true,
         unique:true
     },
 
