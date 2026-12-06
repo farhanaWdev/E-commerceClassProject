@@ -1,18 +1,7 @@
 const express = require('express');
 const { createCategory, getAllCategory, createSubCategoryController, getAllsubCategory, getAllCategoryWisesubCategory, getAllCategoryOWNERWisesubCategory } = require('../controllers/vendorController');
 const { createProductController, getAllProduct } = require('../controllers/productController');
-const multer = require('multer');
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, './uploads')
-  },
-  filename: function (req, file, cb) {
-
-    let uniqueName=`eco-${Date.now()}`
-      cb(null, uniqueName+'-'+file.originalname)
-
-  }
-})
+const img = require('../utils/imageSender')
 const _ = express.Router();
 
 // All Controllers
