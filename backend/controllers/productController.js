@@ -61,17 +61,23 @@ let createProductController = async (req, res) => {
     }
 }
 
+let getAllProduct = async (req, res) => {
+  try {
+    let product = await Product.find({}).populate(["category", "Subcategory", "owner"]);
 
-let getAllProduct = async (req,res) =>{
+    res.status(200).json({
+      success: true,
+      message: "All products",
+      product: product,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch products",
+      error: error.message,
+    });
+  }
+};
 
-    let product = await Product.find({}).populate(['category','Subcategory','owner'])
-
-      res.status(200).json({
-        success: true,
-        message: "All products",
-        product: product
-    })
-    
-}
 
 module.exports = { createProductController ,getAllProduct }
